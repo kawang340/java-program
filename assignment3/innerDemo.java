@@ -8,7 +8,7 @@ class Super{
    }
 }
 
- class inner{
+ class innerDemo{
     public static void main(String[] args){
         Super s = new Super();
         s.age = 18;

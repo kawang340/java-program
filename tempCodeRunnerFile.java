@@ -1,21 +1,29 @@
-class Rectangle{
-    int length, breadth;
-    Rectangle(int l, int b){
-        length = l;
-        breadth = b;
-    }
-    int area(){
-        return length * breadth;
-    }
-    int perimeter(){
-        return 2*(length+breadth);
-    }
+class InsufficientBalanceException extends Exception {
 
-
+    InsufficientBalanceException(String msg) {
+        super(msg);
+    }
 }
-class RecDemo{
-    pubilc static void main(String[] args){
-        Rectangle r = r.area(4,5)
-        Rectangle r = r.perimeter(5,8);
+
+class Main {
+    public static void main(String[] args) {
+
+        int balance = 1000;
+        int withdraw = 2000;
+
+        try {
+            if (withdraw > balance) {
+                throw new InsufficientBalanceException(
+                    "Insufficient balance!"
+                );
+            }
+
+            balance = balance - withdraw;
+            System.out.println("Remaining balance: " + balance);
+        }
+
+        catch (InsufficientBalanceException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
